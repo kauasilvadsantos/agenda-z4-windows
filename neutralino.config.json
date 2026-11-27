@@ -1,0 +1,51 @@
+{
+  "applicationId": "com.z4auto.agenda",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "port": 0,
+  "documentRoot": "/resources/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "nativeAllowList": [
+    "app.*",
+    "os.getPath",
+    "os.open",
+    "os.showSaveDialog",
+    "os.showOpenDialog",
+    "filesystem.readFile",
+    "filesystem.writeFile",
+    "filesystem.remove",
+    "filesystem.move",
+    "filesystem.copy",
+    "filesystem.getStats",
+    "filesystem.createDirectory",
+    "window.*",
+    "events.*"
+  ],
+  "modes": {
+    "window": {
+      "title": "Agenda Z4",
+      "width": 1040,
+      "height": 760,
+      "minWidth": 720,
+      "minHeight": 520,
+      "center": true,
+      "enableInspector": false,
+      "borderless": false,
+      "maximize": false,
+      "hidden": false,
+      "resizable": true,
+      "exitProcessOnClose": true
+    }
+  },
+  "cli": {
+    "binaryName": "Agenda Z4",
+    "resourcesPath": "/resources/",
+    "extensionsPath": "/extensions/",
+    "clientLibrary": "/resources/neutralino.js",
+    "binaryVersion": "5.5.0",
+    "clientVersion": "5.5.0"
+  }
+}

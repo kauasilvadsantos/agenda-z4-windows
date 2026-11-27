@@ -1,0 +1,11 @@
+agenda-z4.json
+agenda-z4.json.bak
+**/agenda-z4.json
+**/agenda-z4.json.bak
+.tmp/
+**/.tmp/
+*.log
+node_modules/
+dist/
+bin/
+.env

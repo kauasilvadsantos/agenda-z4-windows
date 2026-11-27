@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- A CSP continua fechada; o que abre e so o canal local que o
+     Neutralino usa para a janela falar com o proprio processo. Estilo
+     embutido continua PROIBIDO de proposito: foi ele que me fez entregar
+     uma barra de progresso mentindo, e prefiro que quebre a que minta. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self';
+               img-src 'self' data:; connect-src 'self' ws://localhost:*
+               http://localhost:* ws://127.0.0.1:* http://127.0.0.1:*">
+<title>Agenda Z4</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">
+    <span class="ponto"></span>
+    <h1>Agenda Z4</h1>
+    <div class="conta" id="conta"></div>
+  </div>
+  <nav class="abas">
+    <button id="abaTarefas" class="on">Tarefas<span class="n" id="nTarefas">0</span></button>
+    <button id="abaHistorico">Concluídas<span class="n" id="nHist">0</span></button>
+  </nav>
+</header>
+
+<main class="corpo">
+  <section class="tela on" id="telaTarefas">
+    <div class="novo-grupo">
+      <input class="campo" id="novoGrupo" maxlength="80"
+             placeholder="Novo grupo — ex.: Tarefas da semana, Tarefas do dia, Painel">
+      <button class="bt" id="btGrupo">Criar grupo</button>
+    </div>
+    <div class="grupos" id="grupos"></div>
+    <div id="vazioTarefas"></div>
+  </section>
+
+  <section class="tela" id="telaHistorico">
+    <div id="historico"></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span id="ondeAviso" class="aviso"></span>
+  <span class="caminho" id="caminho" title="clique para abrir a pasta"></span>
+  <button class="mini" id="btExportar">exportar cópia</button>
+  <button class="mini" id="btImportar">importar</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="neutralino.js"></script>
+<script src="nucleo.js"></script>
+<script src="ponte.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

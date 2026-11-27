@@ -1,0 +1,264 @@
+/* =========================================================================
+   AGENDA Z4 — a pele
+   Branco e laranja, sem azul: a mesma paleta do painel, para não parecer
+   que veio de outra empresa. Cinza NEUTRO (R=G=B), laranja só para ação.
+   ========================================================================= */
+:root {
+  --acao:        #ED451E;
+  --acao-forte:  #BE300F;
+  --acao-fraca:  #FDEAE4;
+  --acao-borda:  #F6C4B5;
+
+  --fundo:       #F4F4F4;
+  --fundo-2:     #EAEAEA;
+  --carta:       #FFFFFF;
+  --carta-2:     #F7F7F7;
+  --linha:       #E6E6E6;
+
+  --texto:       #1C1C1C;
+  --texto-2:     #5E5E5E;
+  --texto-3:     #8C8C8C;
+
+  --ok:          #1E9E5A;
+  --ok-fraca:    #E3F5EA;
+
+  --sombra:      0 1px 2px rgba(0,0,0,.05), 0 10px 26px -18px rgba(0,0,0,.22);
+  --r:           12px;
+
+  --rapido: .12s cubic-bezier(.22,.9,.3,1);
+  --mola:   .2s  cubic-bezier(.34,1.56,.64,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font: 14px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  display: flex; flex-direction: column;
+  /* O PROGRAMA NÃO É UMA PÁGINA: sem seleção acidental de texto ao
+     arrastar, e sem menu de contexto do navegador. O que é para editar
+     tem `user-select` devolvido logo abaixo. */
+  user-select: none;
+}
+input, textarea, .sel { user-select: text; }
+
+/* ---------------------------------------------------------------- topo -- */
+.topo {
+  background: var(--carta);
+  border-bottom: 1px solid var(--linha);
+  padding: 14px 20px 0;
+  flex-shrink: 0;
+}
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca .ponto {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--acao);
+}
+.marca h1 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.marca .conta { margin-left: auto; font-size: 12.5px; color: var(--texto-2); }
+.marca .conta b { color: var(--acao); font-weight: 800; }
+
+.abas { display: flex; gap: 4px; margin-top: 12px; }
+.abas button {
+  font: inherit; font-size: 13px; font-weight: 650;
+  background: none; border: none; color: var(--texto-2);
+  padding: 9px 14px; border-radius: 9px 9px 0 0; cursor: pointer;
+  position: relative; transition: color var(--rapido);
+}
+.abas button:hover { color: var(--texto); }
+.abas button.on { color: var(--texto); }
+.abas button::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px;
+  height: 2px; background: var(--acao); border-radius: 2px 2px 0 0;
+  transform: scaleX(0); transform-origin: center;
+  transition: transform var(--mola);
+}
+.abas button.on::after { transform: scaleX(1); }
+.abas .n {
+  display: inline-block; margin-left: 7px; padding: 1px 7px;
+  border-radius: 999px; background: var(--fundo-2); color: var(--texto-2);
+  font-size: 11px; font-weight: 700;
+}
+.abas button.on .n { background: var(--acao-fraca); color: var(--acao-forte); }
+
+/* --------------------------------------------------------------- corpo -- */
+.corpo { flex: 1; overflow: auto; padding: 18px 20px 28px; }
+.tela { display: none; }
+.tela.on { display: block; }
+
+/* ------------------------------------------------------------ o grupo --- */
+.novo-grupo { display: flex; gap: 8px; margin-bottom: 16px; }
+.campo {
+  font: inherit; background: var(--carta); color: var(--texto);
+  border: 1px solid var(--linha); border-radius: 10px;
+  padding: 11px 13px; flex: 1; min-width: 0;
+  transition: border-color var(--rapido), box-shadow var(--rapido);
+}
+.campo::placeholder { color: var(--texto-3); }
+.campo:focus {
+  outline: none; border-color: var(--acao);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--acao) 16%, transparent);
+}
+
+.bt {
+  font: inherit; font-weight: 700; border: none; border-radius: 10px;
+  padding: 11px 18px; cursor: pointer; white-space: nowrap;
+  background: var(--acao); color: #fff;
+  transition: transform var(--mola), box-shadow var(--rapido);
+}
+.bt:hover { transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--acao) 60%, transparent); }
+.bt:active { transform: translateY(1px) scale(.98); transition-duration: .05s; }
+.bt.fraco { background: var(--carta); color: var(--texto-2);
+  border: 1px solid var(--linha); font-weight: 600; }
+.bt.fraco:hover { color: var(--texto); box-shadow: var(--sombra); }
+
+.grupos { display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+
+.grupo {
+  background: var(--carta); border: 1px solid var(--linha);
+  border-radius: var(--r); box-shadow: var(--sombra);
+  overflow: hidden;
+  animation: entra .22s cubic-bezier(.16,.84,.32,1) both;
+}
+@keyframes entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.grupo-topo {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 12px 10px 14px; border-bottom: 1px solid var(--linha);
+  background: var(--carta-2);
+}
+.grupo-topo h2 {
+  font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+  flex: 1; min-width: 0; overflow-wrap: anywhere;
+}
+.grupo-topo .prog {
+  font-size: 11.5px; font-weight: 700; color: var(--texto-2);
+  background: var(--fundo-2); border-radius: 999px; padding: 2px 9px;
+  white-space: nowrap;
+}
+.grupo-topo .prog.perto { background: var(--ok-fraca); color: #146F3E; }
+.icone {
+  background: none; border: none; cursor: pointer; font-size: 14px;
+  color: var(--texto-3); padding: 4px 5px; border-radius: 7px; line-height: 1;
+  transition: background var(--rapido), color var(--rapido);
+}
+.icone:hover { background: var(--fundo-2); color: var(--texto); }
+.icone.perigo:hover { background: var(--acao-fraca); color: var(--acao-forte); }
+
+.barra { height: 3px; background: var(--fundo-2); }
+.barra i { display: block; height: 100%; background: var(--acao);
+  transition: width .25s cubic-bezier(.16,.84,.32,1); }
+
+.tarefas { list-style: none; }
+.tarefa {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 12px 9px 14px; border-bottom: 1px solid var(--linha);
+}
+.tarefa:last-child { border-bottom: none; }
+.tarefa:hover { background: var(--carta-2); }
+.tarefa .marca-cx {
+  width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;
+  border: 1.5px solid var(--texto-3); border-radius: 5px; cursor: pointer;
+  background: none; position: relative;
+  transition: border-color var(--rapido), background var(--rapido);
+}
+.tarefa .marca-cx:hover { border-color: var(--acao); }
+.tarefa.feita .marca-cx { background: var(--ok); border-color: var(--ok); }
+.tarefa .marca-cx::after {
+  content: ""; position: absolute; left: 5px; top: 1px;
+  width: 5px; height: 10px; border: solid #fff;
+  border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0);
+  transition: transform var(--mola);
+}
+.tarefa.feita .marca-cx::after { transform: rotate(45deg) scale(1); }
+.tarefa .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13.5px; }
+.tarefa.feita .txt { color: var(--texto-3); text-decoration: line-through; }
+.tarefa .acoes { display: flex; gap: 2px; opacity: 0; transition: opacity var(--rapido); }
+.tarefa:hover .acoes, .tarefa:focus-within .acoes { opacity: 1; }
+
+.add { display: flex; gap: 7px; padding: 10px 12px; background: var(--carta-2);
+  border-top: 1px solid var(--linha); }
+.add .campo { padding: 8px 11px; font-size: 13px; border-radius: 8px; }
+.add .bt { padding: 8px 13px; font-size: 13px; border-radius: 8px; }
+
+/* -------------------------------------------------------------- vazio --- */
+.vazio { text-align: center; padding: 54px 24px; color: var(--texto-2); }
+.vazio .ic { font-size: 34px; opacity: .55; margin-bottom: 10px; }
+.vazio h3 { font-size: 15.5px; color: var(--texto); margin-bottom: 6px; }
+.vazio p { font-size: 13.5px; max-width: 420px; margin: 0 auto; }
+
+/* ----------------------------------------------------------- histórico -- */
+.dia { margin-bottom: 18px; }
+.dia h3 {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--texto-3); font-weight: 700; margin-bottom: 8px;
+}
+.hist { background: var(--carta); border: 1px solid var(--linha);
+  border-radius: var(--r); overflow: hidden; box-shadow: var(--sombra); }
+.hlinha { display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px 9px 14px; border-bottom: 1px solid var(--linha); }
+.hlinha:last-child { border-bottom: none; }
+.hlinha .ok { color: var(--ok); font-size: 13px; flex-shrink: 0; }
+.hlinha .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13.5px; }
+.hlinha .de {
+  font-size: 11px; font-weight: 700; color: var(--texto-2);
+  background: var(--fundo-2); border-radius: 999px; padding: 2px 9px;
+  white-space: nowrap; max-width: 190px; overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hlinha .hora { font-size: 11.5px; color: var(--texto-3); white-space: nowrap; }
+.hlinha .acoes { opacity: 0; transition: opacity var(--rapido); }
+.hlinha:hover .acoes { opacity: 1; }
+
+/* -------------------------------------------------------------- rodapé -- */
+.rodape {
+  flex-shrink: 0; border-top: 1px solid var(--linha); background: var(--carta);
+  padding: 8px 20px; display: flex; align-items: center; gap: 12px;
+  font-size: 11.5px; color: var(--texto-3);
+}
+.rodape .caminho {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; cursor: pointer;
+}
+.rodape .caminho:hover { color: var(--texto-2); text-decoration: underline; }
+.rodape .mini {
+  font: inherit; font-size: 11.5px; font-weight: 650; background: none;
+  border: 1px solid var(--linha); border-radius: 7px; padding: 4px 10px;
+  color: var(--texto-2); cursor: pointer; transition: all var(--rapido);
+}
+.rodape .mini:hover { color: var(--texto); border-color: var(--texto-3); }
+.rodape .aviso { color: var(--acao-forte); font-weight: 700; }
+
+/* ---------------------------------------------------------------- toast - */
+.toast {
+  position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%) translateY(14px);
+  background: var(--texto); color: #fff; font-size: 13px; font-weight: 600;
+  padding: 10px 16px; border-radius: 10px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.45);
+  opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s;
+  max-width: 80vw;
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast button {
+  background: none; border: none; color: #FF9273; font: inherit;
+  font-weight: 800; margin-left: 12px; cursor: pointer; padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition-duration: .01ms !important; }
+}
+
+/* O botão de limpar o histórico. Mora aqui e não num style="" no HTML
+   porque a CSP do programa descarta estilo embutido — e descarta CALADO,
+   que é como eu descobri que a barra de progresso estava mentindo. */
+.limpar-linha { margin-top: 6px; }
+.limpar-linha .mini {
+  font: inherit; font-size: 12px; background: none;
+  border: 1px solid var(--linha); border-radius: 8px; padding: 7px 12px;
+  color: var(--texto-2); cursor: pointer; transition: all var(--rapido);
+}
+.limpar-linha .mini:hover { color: var(--texto); border-color: var(--texto-3); }
