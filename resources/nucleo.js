@@ -2,12 +2,10 @@
    AGENDA Z4 — O NÚCLEO
    =========================================================================
 
-   Kauã, 16/09: "quero meio que uma agenda de tarefas... tipo tarefas da
-   semana, tarefas do dia, tarefas do painel, vários títulos onde eu
-   adiciono tarefas dentro. quero com histórico de tarefas concluídas. e o
-   título do grupo onde contém as tarefas só some quando eu concluir tudo."
+   Grupos de tarefas com histórico. O grupo só sai da tela quando todas as
+   tarefas dele forem concluídas.
 
-   Este arquivo é só REGRA — não conhece tela, nem arquivo, nem Electron.
+   Este arquivo é só REGRA — não conhece tela, nem arquivo.
    Existe separado por um motivo: ele roda no teste em Node, sem abrir
    janela nenhuma. Regra que só pode ser testada abrindo o programa é
    regra que não vai ser testada.
@@ -26,7 +24,7 @@
                                                     criada, concluida } ] } ],
        historico: [ { id, texto, grupo, grupoId, concluida } ] }
 
-     O HISTÓRICO GUARDA O NOME DO GRUPO, não só o id. Se ele renomear ou
+     O HISTÓRICO GUARDA O NOME DO GRUPO, não só o id. Se a pessoa renomear ou
      apagar "Tarefas da semana" depois, o histórico continua dizendo de
      onde aquilo veio — senão a linha vira "concluí alguma coisa, em algum
      lugar", que não é histórico, é ruído.
@@ -48,15 +46,13 @@
   }
 
   /* ----------------------------------------------------------------------
-     A REGRA QUE ELE PEDIU, E A ARMADILHA DENTRO DELA
-
-     "o título do grupo só some quando eu concluir tudo"
+     QUANDO O GRUPO SAI DA TELA, E A ARMADILHA DENTRO DISSO
 
      A leitura ingênua é `grupo.tarefas.every(t => t.feita)`. E ela tem um
      buraco que aparece no PRIMEIRO segundo de uso: `[].every(...)` é
      TRUE em JavaScript. Um grupo recém-criado, ainda sem nenhuma tarefa,
      seria considerado "tudo concluído" e sumiria da tela no instante em
-     que ele terminasse de digitar o nome.
+     que a pessoa terminasse de digitar o nome.
 
      Então a regra tem duas partes, e a segunda é a que importa:
        · grupo com alguma tarefa pendente FICA
@@ -167,7 +163,7 @@
   /* ----------------------------------------------------------------------
      LER O ARQUIVO SEM CONFIAR NELE
 
-     O arquivo mora no disco dele e pode voltar meio escrito (queda de
+     O arquivo mora no disco da pessoa e pode voltar meio escrito (queda de
      energia no meio de um save), editado à mão, ou de uma versão futura.
      Em qualquer desses casos o certo é abrir com o que dá para aproveitar
      — nunca abrir vazio fingindo que nunca existiu nada.

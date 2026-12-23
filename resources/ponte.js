@@ -19,8 +19,8 @@
   const NOME = "agenda-z4.json";
 
   /* ONDE O ARQUIVO MORA.
-     NL_PATH é a pasta do executável. O arquivo fica AO LADO dele para ele
-     poder copiar a pasta inteira para um pen drive e levar as tarefas
+     NL_PATH é a pasta do executável. O arquivo fica AO LADO dele para dar
+     para copiar a pasta inteira para um pen drive e levar as tarefas
      junto. Se essa pasta for somente leitura (dentro de "Arquivos de
      Programas", por exemplo), a gravação falha — e aí caímos para a pasta
      de dados do usuário, avisando no rodapé. */
