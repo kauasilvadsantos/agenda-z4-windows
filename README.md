@@ -1,33 +1,36 @@
-# Agenda Z4 para Windows
+# Agenda Z4
 
-Agenda desktop para organizar tarefas por grupos, com histórico de conclusão, desfazer e backups locais. Desenvolvida em HTML, CSS e JavaScript, com Neutralinojs e o WebView do Windows.
+Agenda de tarefas para Windows, em grupos, com histórico do que foi concluído. Funciona sem internet e cabe num pen drive: cerca de 3 MB, contra 259 MB da primeira versão, em Electron.
 
-## Funcionalidades
+## O que faz
 
-- Grupos para tarefas do dia, da semana ou de cada área da operação.
-- Criação, edição e conclusão de tarefas.
-- Histórico de tarefas concluídas, agrupado por dia.
-- Desfazer ações e restaurar tarefas do histórico.
-- Importação e exportação de cópias e backup automático do arquivo anterior.
-- Armazenamento local; não exige banco de dados remoto.
+- Grupos para o dia, a semana ou cada área.
+- O grupo só sai da tela quando tudo dentro dele foi concluído.
+- Histórico por dia, desfazer e cópia de segurança.
 
-## Executar
+## Baixar
 
-No Windows, baixe o repositório, extraia o ZIP e abra `windows/Agenda Z4.exe`. Mantenha `resources.neu` ao lado do executável. A distribuição usa o WebView do Windows e pode precisar do WebView2 instalado.
+Em **Code**, **Download ZIP**, baixe, extraia e abra `windows/Agenda Z4.exe`. Mantenha o `resources.neu` na mesma pasta. O Windows precisa do WebView2, que já vem no Windows 11.
 
-O programa cria `agenda-z4.json` e seu backup junto ao executável quando a pasta permite escrita. Caso contrário, usa a pasta de dados do usuário e informa isso na interface. Nenhuma tarefa pessoal acompanha esta publicação.
+## Como não perde tarefa
 
-## Código-fonte
+- Grava num arquivo temporário e só então troca, guardando o anterior em `.bak`.
+- Se o arquivo principal estragar, abre pela cópia e avisa.
+- Arquivo editado à mão ou pela metade abre com o que der para aproveitar.
 
-- `resources/index.html`: estrutura da interface.
-- `resources/estilo.css`: estilos.
-- `resources/app.js`: interação da tela.
-- `resources/nucleo.js`: regras de grupos, tarefas e histórico.
-- `resources/ponte.js`: persistência e integração com as APIs nativas.
-- `resources/neutralino.js`: biblioteca cliente Neutralinojs.
-- `neutralino.config.json`: configuração do aplicativo, com runtime e cliente 5.5.0.
-- `windows/`: distribuição original fornecida, sem dados de uso.
+## Como está organizado
 
-Os arquivos-fonte foram extraídos de `resources.neu` e conferidos com os hashes SHA-256 do próprio pacote. O executável original não foi reconstruído nesta publicação. Os fontes JavaScript foram verificados sintaticamente; o executável não foi aberto durante a preparação.
+```
+windows/        o programa pronto
+resources/
+  nucleo.js     regras, sem tela e sem arquivo
+  ponte.js      leitura e gravação no Windows
+  app.js        a tela
+tests/          testes das regras: node --test
+```
 
-Desenvolvido por Kauã Silva Santos.
+Feita em JavaScript puro com [Neutralinojs](https://neutralino.js.org).
+
+---
+
+Kauã Silva Santos
