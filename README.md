@@ -68,4 +68,6 @@ Precisa de Node 22, sem instalar pacotes. Rodam no GitHub a cada envio.
 
 ---
 
-Desenvolvido por Kauã Silva Santos em JavaScript puro, com [Neutralinojs](https://neutralino.js.org)
+Desenvolvido por [Kauã Silva Santos](https://kauasilvadsantos.github.io/portfolio/#agenda) em JavaScript puro, com [Neutralinojs](https://neutralino.js.org)
+
+[Portfólio](https://kauasilvadsantos.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/kau%C3%A3-santos-730109321/) · [Outros projetos](https://github.com/kauasilvadsantos)
